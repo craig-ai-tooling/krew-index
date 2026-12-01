@@ -1,0 +1,86 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: palette
+spec:
+  version: v0.2.4
+  homepage: https://github.com/craig-ai-tooling/kubectl-palette
+  shortDescription: Target Spectro Palette clusters by name
+  description: |
+    Log in once through the browser with Spectro Cloud Palette's OIDC provider,
+    then name a cluster and run plain kubectl against it. Each terminal gets its
+    own single-cluster kubeconfig under ~/.kube/palette. Every OIDC cluster you
+    reach is also added as a context in ~/.kube/config, so kubectl --context works
+    in any terminal. A local index of cluster names keeps tab completion and the
+    cluster picker fast for one cluster or a thousand.
+    Commands: login, use, exec, contexts, current, sync, logout.
+  caveats: |
+    First login:
+      kubectl palette login --server <palette-url> --tenant <org>
+    This opens a browser once, builds the local cluster index and adds the
+    tenant's clusters as contexts in ~/.kube/config (up to 25 clusters; more are
+    added as you use them). Turn that off with KUBECTL_PALETTE_NO_CONTEXTS=1 or
+    login --no-contexts. Admin credentials are never written there.
+
+    Shell hook, so that "kubectl palette use <cluster>" sets KUBECONFIG in the
+    current terminal (add to ~/.zshrc or ~/.bashrc):
+      eval "$(kubectl-palette shell-init zsh)"     # or bash
+    Without the hook, "use" opens a subshell. "kubectl palette exec <cluster> -- <args>"
+    needs no hook.
+
+    Tab completion of cluster names (kubectl 1.26 or newer):
+      kubectl palette completion install
+
+    Uninstall. "kubectl krew uninstall palette" leaves two things behind: the
+    kubectl_complete-palette link next to the krew bin directory, and the contexts
+    in ~/.kube/config. Before uninstalling, run:
+      kubectl palette logout --all
+    That removes every session and every context the plugin added. After
+    uninstalling, delete the kubectl_complete-palette link by hand. Without the
+    plugin, "kubectl --context" calls on those contexts fail, because they run
+    kubectl-palette token. To remove the contexts later, delete them with
+    "kubectl config delete-context <name>" or reinstall the plugin and run
+    "kubectl palette contexts remove --all --all-tenants".
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.4/kubectl-palette_0.2.4_linux_amd64.tar.gz
+    sha256: e8a8254c61bcc63ff3ebccc29a19b277f037e106eac870f03f4078c14fad1e0e
+    bin: kubectl-palette
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.4/kubectl-palette_0.2.4_linux_arm64.tar.gz
+    sha256: 2dac9d43ced837d686bf226c95fcd79f574161981443d1a7a00b2ad20adb52af
+    bin: kubectl-palette
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.4/kubectl-palette_0.2.4_darwin_amd64.tar.gz
+    sha256: a8fa51ada9994c99fd38cba57ae756d1baf6bf760c3ac2ffcac84b91bac0fac4
+    bin: kubectl-palette
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.4/kubectl-palette_0.2.4_darwin_arm64.tar.gz
+    sha256: 2c74a1431a179993da260d7569e7644dee799cc3c7fe4d4929bc0b9f0714473a
+    bin: kubectl-palette
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.4/kubectl-palette_0.2.4_windows_amd64.zip
+    sha256: 633ed3be182b84f555f3d409913ae49a5682545e0184d5192498da3a4ee3f31f
+    bin: kubectl-palette.exe
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.4/kubectl-palette_0.2.4_windows_arm64.zip
+    sha256: 3366015918847c53337c1f070f4e9733226240d003dca761419b5df8e5d8d86c
+    bin: kubectl-palette.exe
