@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: palette
 spec:
-  version: v0.2.6
+  version: v0.2.7
   homepage: https://github.com/craig-ai-tooling/kubectl-palette
   shortDescription: Target Spectro Palette clusters by name
   description: |
@@ -46,41 +46,41 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.6/kubectl-palette_0.2.6_linux_amd64.tar.gz
-    sha256: a34006b68caf0a20e68b0d45f447c5555f6aa77e4f29061e98047f631c0b0b85
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.7/kubectl-palette_0.2.7_linux_amd64.tar.gz
+    sha256: 33cb99cef03d9ab0a9e4423b7da4bc1f73150a45e47060f2383dcc76312dfe75
     bin: kubectl-palette
   - selector:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.6/kubectl-palette_0.2.6_linux_arm64.tar.gz
-    sha256: 4fce049d7bcf7f0fb14ea6ea18833422590843db8a300faedad3e2449e0aeada
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.7/kubectl-palette_0.2.7_linux_arm64.tar.gz
+    sha256: 8475c2e7231c17784508466b7b09bda4eed0c8c778a90ea76fb0c0eab5787a46
     bin: kubectl-palette
   - selector:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.6/kubectl-palette_0.2.6_darwin_amd64.tar.gz
-    sha256: 83dbfa2c31260654b247ba78756332f630c2f4d54eb6acb209112702c4e2412a
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.7/kubectl-palette_0.2.7_darwin_amd64.tar.gz
+    sha256: 99100fd47fee0d8210d23c3c1c19620019d7a8bb3256a13f7f167f446cb3e20d
     bin: kubectl-palette
   - selector:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.6/kubectl-palette_0.2.6_darwin_arm64.tar.gz
-    sha256: c18eb71ad75e901e4abd6815ce7990513688c1847c73d06f3f92733b9d1e5abf
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.7/kubectl-palette_0.2.7_darwin_arm64.tar.gz
+    sha256: 7a2c18693222d0fbc926bd6b7c0fa7c8be765c102b36edce0e77562ff169cebe
     bin: kubectl-palette
   - selector:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.6/kubectl-palette_0.2.6_windows_amd64.zip
-    sha256: d97bc0d89fd5f43f1a37b1f241c812946d99ed7008776cb9483cbe5b9bb8a1ef
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.7/kubectl-palette_0.2.7_windows_amd64.zip
+    sha256: 5f3846a42d280e3a64354194c115aed93125cdec705a9b103e7c718f0def94ef
     bin: kubectl-palette.exe
   - selector:
       matchLabels:
         os: windows
         arch: arm64
-    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.6/kubectl-palette_0.2.6_windows_arm64.zip
-    sha256: 244b75e0145d7c76953dfc505a97229d22c8f9620d19df413da0b5d2cea2deb3
+    uri: https://github.com/craig-ai-tooling/kubectl-palette/releases/download/v0.2.7/kubectl-palette_0.2.7_windows_arm64.zip
+    sha256: 150118e0de4e5490948f030b336a2140ab60d5014b935a6b7ac3606925c376d7
     bin: kubectl-palette.exe
